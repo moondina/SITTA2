@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!--
+Host : SITTA
+Author : Fandina
+-->
+
+<!-- Meta -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="keywords" content="Aplikasi SITTA, SITTA, Pemrograman Berbasis Web">
+<meta name="title" content="SITTA - Dashboard">
+<meta name="description" content="Aplikasi SITTA untuk tugas 2 praktikum mata kuliah Pemrograman Berbasis Web">
+<meta name="generator" content="Visual Studio Code">
+<meta name="language" content="id">
+<meta name="geo.region" content="">
+<meta name="geo.placename" content="">
+
+
+<title>SITTA - Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+<link href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" rel="preload stylesheet" crossorigin="anonymous"/>
+<link href="css/style.css" rel="stylesheet" />
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+<!-- Navbar Atas -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm" data-bs-theme="dark">
+    <div class="container-fluid px-4">
+        <!-- Logo & Brand -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+            <img src="assets/logo_ut.png" alt="UT" width="32" height="32" class="rounded-circle bg-white">
+            <span class="fs-6 fw-semibold">Universitas Terbuka</span>
+        </a>
+
+        <!-- Tombol Hamburger Mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNavbarMenu" aria-controls="topNavbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Daftar Menu Navbar -->
+        <div class="collapse navbar-collapse" id="topNavbarMenu">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">
+                        <i class="fas fa-tachometer-alt fa-fw me-1"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="stok.html">
+                        <i class="fas fa-book fa-fw me-1"></i> Informasi Bahan Ajar
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="tracking.html">
+                        <i class="fas fa-file-alt fa-fw me-1"></i> Monitoring Progress
+                    </a>
+                </li>
+                <!-- Dropdown Laporan -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-chart-line fa-fw me-1"></i> Laporan
+                    </a>
+                    <ul class="dropdown-menu shadow">
+                        <li><a class="dropdown-item" href="#">Monitoring DO</a></li>
+                        <li><a class="dropdown-item" href="#">Rekap Bahan Ajar</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Utilities / Akun (Kanan) -->
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-user-circle fs-5"></i> <span class="d-lg-none">Akun Saya</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow">
+                        <li><h6 class="dropdown-header">Aplikasi SITTA</h6></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-history fa-fw me-2"></i>Histori Transaksi</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog fa-fw me-2"></i>Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="index.html"><i class="fas fa-sign-out-alt fa-fw me-2"></i>Keluar</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Konten Utama -->
+<div class="container-fluid mb-5">
+    <div class="row justify-content-center">
+        <main class="flex-grow-1 container-fluid py-5">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
+                <h1 class="h2">Selamat Datang di Aplikasi SITTA</h1>
+            </div>
+            
+            <h2 class="h4" id="greeting">Selamat pagi</h2>
+            <div class="mb-4">
+                <p id="todayDate" class="h6 fw-medium text-muted mb-4"></p>
+
+                <!-- Cards -->
+                <div class="row g-4">
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card h-100 border-primary shadow-sm">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <div class="fs-1 text-primary"><i class="fas fa-book"></i></div>
+                                <div>
+                                    <div class="small text-muted fw-bold">Jumlah Stok Bahan Ajar</div>
+                                    <div class="h3 mb-0 fw-bold" id="totalStok">100</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card h-100 border-warning shadow-sm">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <div class="fs-1 text-warning"><i class="fas fa-hourglass-half"></i></div>
+                                <div>
+                                    <div class="small text-muted fw-bold">Pesanan yang Tertunda</div>
+                                    <div class="h3 mb-0 fw-bold" id="pendingCount">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card h-100 border-success shadow-sm">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <div class="fs-1 text-success"><i class="fas fa-check-circle"></i></div>
+                                <div>
+                                    <div class="small text-muted fw-bold">Pesanan Selesai</div>
+                                    <div class="h3 mb-0 fw-bold" id="completedCount">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card h-100 border-danger shadow-sm">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <div class="fs-1 text-danger"><i class="fas fa-exclamation-triangle"></i></div>
+                                <div>
+                                    <div class="small text-muted fw-bold">Stok Berkurang</div>
+                                    <div class="h3 mb-0 fw-bold" id="lowStockCount">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Footer ke flex mt-auto agar selalu di bawah -->
+<footer class="bg-dark text-white mt-auto">
+    <div class="container py-4">
+        <div class="text-center">&copy; 2026 Tugas 2 SITTA - Fandina </div>
+    </div>
+</footer>
+
+<!-- Vendor -->
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+<script>
+// Tampilkan hari & tanggal lokal (Indonesia), sapaan dinamis, dan inisialisasi card values
+$(function(){
+    var days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    var months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    var now = new Date();
+    var hour = now.getHours();
+    var greeting;
+    var text = days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+    $('#todayDate').text(text);
+    
+    // Greeting Otomatis dari kode awal
+    if (hour >= 5 && hour < 12) {
+        greeting = "Selamat pagi";
+    } else if (hour >= 12 && hour < 18) {
+        greeting = "Selamat siang";
+    } else {
+        greeting = "Selamat malam";
+    }
+
+    $('#greeting').text(greeting);
+
+    // Initialisasi Data Card
+    $('#totalStok').text(100);
+    $('#pendingCount').text(0);
+    $('#completedCount').text(0);
+    $('#lowStockCount').text(0);
+});
+</script>
+</body>
+</html>
